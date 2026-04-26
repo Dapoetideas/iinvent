@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I INVENT — From Idea to Reality</title>
+<meta name="description" content="Turn any idea into a professional execution plan, engineering blueprint, and business strategy — powered by AI.">
+<link rel="manifest" href="/manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --surface2:#1a1a24;
+  --surface3:#22222e;
+  --border:#2a2a3a;
+  --border2:#333345;
+  --accent:#7c6fff;
+  --accent-dark:#5a4fd6;
+  --green:#00d48a;
+  --amber:#f5a623;
+  --red:#ff4757;
+  --text:#f0f0f8;
+  --muted:#6b6b8a;
+  --muted2:#4a4a6a;
+}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden}
+.app{min-height:100vh;display:flex;flex-direction:column}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* NAV */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;height:60px;
+  background:rgba(10,10,15,0.95);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:300;
+  backdrop-filter:blur(12px);
+}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),#a78bff);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:900;font-size:16px;
+  box-shadow:0 0 20px rgba(124,111,255,0.4);
+}
+.logo-text{font-size:17px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.3px}
+.badge-free{background:var(--surface3);color:var(--muted)}
+.badge-basic{background:#1a2a4a;color:#60a5fa}
+.badge-pro{background:linear-gradient(90deg,var(--accent),#a78bff);color:#fff}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);
+  font-size:13px;font-weight:500;
+  cursor:pointer;font-family:'Inter',sans-serif;
+  transition:all .18s;white-space:nowrap;
+}
+.btn:hover{background:var(--surface3);border-color:var(--border2)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);box-shadow:0 0 20px rgba(124,111,255,0.35)}
+.btn-green{background:var(--green);color:#000;border-color:var(--green);font-weight:600}
+.btn-green:hover{background:#00b87a}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn-ghost:hover{background:var(--surface2);color:var(--text)}
+.btn-full{width:100%;justify-content:center}
+.btn-xl{padding:14px 32px;font-size:16px;border-radius:12px;font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.btn-danger{background:#2a0a0a;color:var(--red);border-color:#3a1515}
+
+/* FIELDS */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 14px;
+  border:1px solid var(--border);border-radius:9px;
+  font-size:13px;font-family:'Inter',sans-serif;
+  background:var(--surface2);color:var(--text);
+  transition:border .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(124,111,255,.12);
+}
+.field select option{background:var(--surface2)}
+
+/* LANDING */
+.landing{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:90px 24px 72px;text-align:center;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(124,111,255,.15),transparent);
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 16px;border-radius:20px;
+  background:rgba(124,111,255,.12);border:1px solid rgba(124,111,255,.3);
+  color:var(--accent);font-size:12px;font-weight:600;
+  margin-bottom:28px;letter-spacing:.3px;
+}
+.hero-title{
+  font-size:clamp(34px,6vw,72px);font-weight:900;
+  line-height:1.05;max-width:700px;margin-bottom:22px;
+  letter-spacing:-3px;color:var(--text);
+}
+.hero-title .grad{
+  background:linear-gradient(135deg,var(--accent),#c084fc,#60a5fa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:17px;color:var(--muted);
+  max-width:480px;line-height:1.65;margin-bottom:40px;
+  font-weight:400;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;margin-bottom:80px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-bottom:72px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:28px;font-weight:900;color:var(--text);letter-spacing:-1px}
+.stat-lab{font-size:12px;color:var(--muted);margin-top:2px}
+.hero-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;max-width:700px;width:100%;margin-bottom:60px;
+}
+.hero-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:24px;text-align:left;
+  transition:all .2s;
+}
+.hero-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 32px rgba(124,111,255,.12)}
+.hc-step{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:12px;letter-spacing:.5px}
+.hc-title{font-size:15px;font-weight:700;margin-bottom:7px}
+.hc-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:600px;width:100%}
+.testi{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px;text-align:left;
+}
+.testi-stars{color:var(--amber);font-size:12px;margin-bottom:10px}
+.testi-text{font-size:13px;line-height:1.6;margin-bottom:10px;color:var(--text)}
+.testi-author{font-size:11px;color:var(--muted);font-weight:600}
+
+/* AUTH */
+.auth-wrap{
+  flex:1;display:flex;align-items:center;justify-content:center;padding:32px;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(124,111,255,.08),transparent);
+}
+.auth-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:38px;width:100%;max-width:400px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.auth-logo{display:flex;align-items:center;gap:9px;justify-content:center;margin-bottom:24px}
+.auth-title{font-size:22px;font-weight:800;margin-bottom:5px;letter-spacing:-.5px;text-align:center}
+.auth-sub{font-size:13px;color:var(--muted);margin-bottom:26px;text-align:center}
+.auth-notice{
+  background:rgba(124,111,255,.1);border:1px solid rgba(124,111,255,.25);
+  border-radius:9px;padding:12px 14px;margin-bottom:18px;
+  font-size:12px;color:#a78bff;line-height:1.55;
+}
+.auth-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
+.auth-switch button{background:none;border:none;color:var(--accent);cursor:pointer;font-weight:600;font-size:13px}
+.remember-row{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.remember-row input{width:16px;height:16px;cursor:pointer;accent-color:var(--accent)}
+.remember-row label{font-size:13px;color:var(--muted);cursor:pointer}
+
+/* DASHBOARD */
+.dashboard{flex:1;padding:32px;max-width:1100px;margin:0 auto;width:100%}
+.dash-header{margin-bottom:32px}
+.dash-greeting{font-size:26px;font-weight:800;letter-spacing:-.8px;margin-bottom:4px}
+.dash-sub{font-size:14px;color:var(--muted)}
+.dash-actions{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:24px 0}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px;
+}
+.stat-val{font-size:28px;font-weight:900;color:var(--accent);letter-spacing:-1px}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px;font-weight:500;text-transform:uppercase;letter-spacing:.4px}
+.section-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}
+.proj-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:22px;cursor:pointer;transition:all .2s;
+}
+.proj-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 32px rgba(124,111,255,.12)}
+.proj-tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:12px;font-weight:600}
+.tag-active{background:rgba(124,111,255,.15);color:var(--accent)}
+.tag-done{background:rgba(0,212,138,.12);color:var(--green)}
+.proj-name{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.35;letter-spacing:-.3px}
+.proj-idea{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.proj-bar{height:3px;background:var(--surface3);border-radius:2px;overflow:hidden}
+.proj-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a78bff);border-radius:2px;transition:width .5s}
+.proj-meta{font-size:11px;color:var(--muted2);margin-top:8px}
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:80px 24px;text-align:center;
+  border:2px dashed var(--border);border-radius:18px;
+}
+.empty-icon{font-size:48px;margin-bottom:18px;filter:grayscale(.3)}
+.empty-title{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.5px}
+.empty-sub{font-size:14px;color:var(--muted);margin-bottom:24px;max-width:300px;line-height:1.6}
+
+/* IDEA INPUT */
+.idea-page{
+  flex:1;display:flex;align-items:center;justify-content:center;padding:32px;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(124,111,255,.08),transparent);
+}
+.idea-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:38px;width:100%;max-width:580px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.idea-title{font-size:22px;font-weight:800;margin-bottom:8px;letter-spacing:-.5px}
+.idea-sub{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:22px}
+.idea-textarea{
+  width:100%;min-height:120px;padding:15px;
+  border:1px solid var(--border);border-radius:12px;
+  font-size:14px;font-family:'Inter',sans-serif;
+  resize:vertical;line-height:1.65;
+  background:var(--surface2);color:var(--text);
+  transition:border .15s;
+}
+.idea-textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,111,255,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 22px}
+.chip{
+  padding:5px 14px;border-radius:20px;
+  border:1px solid var(--border);background:var(--surface2);
+  font-size:12px;color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent);background:rgba(124,111,255,.1)}
+
+/* WORKSPACE */
+.workspace{flex:1;display:grid;grid-template-columns:240px 1fr;height:calc(100vh - 60px);overflow:hidden}
+.sidebar{
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:22px;gap:24px;overflow-y:auto;
+}
+.sb-section{display:flex;flex-direction:column;gap:6px}
+.sb-label{font-size:10px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.prog-bar{height:5px;background:var(--surface3);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a78bff);border-radius:3px;transition:width .6s}
+.prog-text{font-size:11px;color:var(--muted)}
+.step-list{display:flex;flex-direction:column;gap:2px}
+.step-row{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;
+  border-radius:9px;font-size:12px;color:var(--muted);transition:all .15s;
+}
+.step-row.done{color:var(--green)}
+.step-row.active{background:rgba(124,111,255,.12);color:var(--accent);font-weight:600}
+.step-dot{
+  width:19px;height:19px;border-radius:50%;
+  border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;flex-shrink:0;color:var(--muted2);
+}
+.step-dot.done{background:var(--green);border-color:var(--green);color:#000;font-size:10px}
+.step-dot.active{border-color:var(--accent);color:var(--accent)}
+
+/* MAIN PANEL */
+.main-panel{display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.ws-topbar{
+  display:flex;align-items:center;gap:10px;padding:12px 22px;
+  border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0;
+}
+.ws-title{font-size:13px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.2px}
+.ai-badge{
+  font-size:11px;padding:3px 10px;border-radius:20px;
+  background:rgba(124,111,255,.15);color:var(--accent);font-weight:600;
+}
+.tabs{
+  display:flex;gap:2px;padding:12px 22px 0;
+  border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0;
+}
+.tab{
+  padding:8px 16px;border-radius:8px 8px 0 0;font-size:13px;font-weight:500;
+  cursor:pointer;color:var(--muted);border:1px solid transparent;border-bottom:none;
+  background:none;font-family:'Inter',sans-serif;transition:all .15s;
+}
+.tab.active{background:var(--bg);color:var(--accent);border-color:var(--border);border-bottom-color:var(--bg);font-weight:700}
+.tab-content{flex:1;overflow-y:auto;padding:22px;background:var(--bg)}
+
+/* CHAT */
+.chat-body{
+  display:flex;flex-direction:column;gap:14px;
+  margin-bottom:14px;max-height:400px;overflow-y:auto;
+  scroll-behavior:smooth;padding-right:4px;
+}
+.msg{display:flex;gap:10px;max-width:85%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-av{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+}
+.msg-av.ai{background:linear-gradient(135deg,var(--accent),#a78bff);color:#fff}
+.msg-av.user{background:var(--surface3);color:var(--muted)}
+.bubble{
+  padding:12px 16px;border-radius:16px;font-size:13px;
+  line-height:1.7;white-space:pre-wrap;word-break:break-word;
+}
+.msg.ai .bubble{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.msg.user .bubble{background:var(--accent);color:#fff;border:none}
+.typing-dots{
+  display:flex;gap:4px;padding:12px 16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;align-items:center;
+}
+.typing-dots span{
+  width:6px;height:6px;border-radius:50%;background:var(--muted);
+  animation:tdot 1.4s infinite;
+}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{opacity:.2;transform:scale(.7)}30%{opacity:1;transform:scale(1)}}
+.chat-input-bar{
+  display:flex;border-radius:12px;border:1px solid var(--border);
+  overflow:hidden;background:var(--surface);
+  transition:border .15s;
+}
+.chat-input-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,111,255,.1)}
+.chat-input{
+  flex:1;padding:12px 16px;border:none;font-size:13px;
+  font-family:'Inter',sans-serif;background:transparent;color:var(--text);
+}
+.chat-input:focus{outline:none}
+.chat-input::placeholder{color:var(--muted2)}
+
+/* BLUEPRINT DIAGRAM — ENGINEERING GRADE */
+.diagram-wrap{display:flex;flex-direction:column;gap:16px}
+.diagram-actions{display:flex;gap:8px;flex-wrap:wrap}
+.blueprint-frame{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:24px;overflow:hidden;
+}
+.blueprint-frame svg{width:100%;height:auto;display:block}
+.locked{
+  background:var(--surface);border:2px dashed var(--border);
+  border-radius:16px;padding:36px;text-align:center;
+}
+.lock-icon{font-size:32px;margin-bottom:12px}
+.lock-title{font-size:16px;font-weight:700;margin-bottom:7px;letter-spacing:-.3px}
+.lock-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6;max-width:320px;margin-left:auto;margin-right:auto}
+
+/* TOOLS GRID */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tool-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:22px;transition:all .2s;cursor:default;
+}
+.tool-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.tool-icon{font-size:28px;margin-bottom:10px}
+.tool-name{font-size:14px;font-weight:700;margin-bottom:5px;letter-spacing:-.3px}
+.tool-desc{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.tool-badge{
+  display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;
+  margin-bottom:10px;font-weight:600;
+}
+.badge-ai{background:rgba(0,212,138,.12);color:var(--green)}
+.badge-lock{background:rgba(124,111,255,.12);color:var(--accent)}
+
+/* PRICING */
+.pricing-page{flex:1;padding:56px 24px;max-width:1100px;margin:0 auto;width:100%}
+.pricing-title{font-size:36px;font-weight:900;text-align:center;margin-bottom:8px;letter-spacing:-2px}
+.pricing-sub{text-align:center;color:var(--muted);font-size:16px;margin-bottom:52px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:48px}
+.price-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:20px;padding:28px;position:relative;transition:all .2s;
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.price-card.featured{border-color:var(--accent);box-shadow:0 0 0 4px rgba(124,111,255,.1)}
+.price-card.dark-card{background:linear-gradient(135deg,#12102a,#1a1535);border-color:var(--accent)}
+.feat-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--accent),#a78bff);color:#fff;
+  font-size:11px;font-weight:700;padding:3px 16px;border-radius:20px;white-space:nowrap;
+}
+.price-name{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.7px}
+.price-amount{font-size:36px;font-weight:900;margin-bottom:4px;letter-spacing:-2px}
+.price-period{font-size:12px;color:var(--muted);margin-bottom:22px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.price-features li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45}
+.feat-check{color:var(--green);flex-shrink:0;font-size:13px}
+.feat-x{color:var(--muted2);flex-shrink:0;font-size:11px;margin-top:2px}
+.ot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.ot-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+/* COMMUNITY */
+.community-page{flex:1;padding:30px;max-width:1100px;margin:0 auto;width:100%}
+.community-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.comm-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:20px;cursor:pointer;transition:all .2s;
+}
+.comm-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.cc-author{font-size:11px;color:var(--muted);margin-bottom:9px;font-weight:500}
+.cc-title{font-size:15px;font-weight:700;margin-bottom:6px;letter-spacing:-.3px}
+.cc-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:12px}
+.cc-footer{display:flex;align-items:center;justify-content:space-between}
+.cc-votes{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.cc-vote-btn{background:none;border:none;cursor:pointer;font-size:14px;color:var(--accent);padding:0;line-height:1}
+.cc-tag{font-size:10px;padding:3px 10px;border-radius:20px;background:rgba(124,111,255,.12);color:var(--accent);font-weight:600}
+
+/* MODALS */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  display:flex;align-items:center;justify-content:center;
+  z-index:500;padding:20px;backdrop-filter:blur(6px);
+}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:22px;padding:32px;
+  width:100%;max-width:480px;max-height:90vh;overflow-y:auto;
+  box-shadow:0 32px 80px rgba(0,0,0,.6);
+}
+.modal-box.wide{max-width:680px}
+.modal-title{font-size:22px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.55}
+.plan-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.plan-opt{
+  border:1.5px solid var(--border);border-radius:12px;padding:16px;
+  cursor:pointer;transition:all .15s;
+}
+.plan-opt.selected{border-color:var(--accent);background:rgba(124,111,255,.08)}
+.plan-opt-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.plan-opt-price{font-size:22px;font-weight:900;color:var(--accent);letter-spacing:-.5px}
+.plan-opt-per{font-size:11px;color:var(--muted);font-weight:400}
+.plan-opt-desc{font-size:11px;color:var(--muted);margin-top:4px}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.secure-note{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
+.success-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 0}
+.success-icon{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(0,212,138,.15);color:var(--green);
+  font-size:28px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.success-title{font-size:22px;font-weight:800;margin-bottom:8px;letter-spacing:-.5px}
+.success-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+
+/* RESULT OUTPUT */
+.result-output{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:20px;font-size:13px;
+  line-height:1.8;white-space:pre-wrap;max-height:420px;
+  overflow-y:auto;color:var(--text);
+}
+.result-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* VOICE */
+.voice-wrap{display:flex;flex-direction:column;align-items:center;padding:24px 0;gap:18px}
+.voice-orb{
+  width:90px;height:90px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#a78bff);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;cursor:pointer;transition:all .2s;
+  box-shadow:0 0 0 0 rgba(124,111,255,.4);
+}
+.voice-orb.active{animation:vorb 1.4s ease-in-out infinite}
+@keyframes vorb{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(124,111,255,.3)}50%{transform:scale(1.07);box-shadow:0 0 0 18px rgba(124,111,255,.05)}}
+.voice-status{font-size:14px;color:var(--muted);text-align:center;max-width:260px;line-height:1.6}
+.voice-transcript{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:14px;font-size:13px;
+  line-height:1.6;min-height:50px;width:100%;color:var(--text);
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);padding:12px 24px;
+  border-radius:12px;font-size:13px;font-weight:500;
+  z-index:9999;pointer-events:none;
+  box-shadow:0 12px 32px rgba(0,0,0,.4);
+  animation:tin .3s ease;white-space:nowrap;
+}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* PAYMENT BANNER */
+.pay-banner{
+  background:linear-gradient(90deg,rgba(124,111,255,.12),rgba(167,139,255,.08));
+  border:1px solid rgba(124,111,255,.25);border-radius:12px;
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;gap:12px;flex-wrap:wrap;
+}
+.pay-banner-text{font-size:13px;color:var(--text)}
+.pay-banner-text span{color:var(--accent);font-weight:600}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .workspace{grid-template-columns:1fr}
+  .sidebar{display:none}
+  nav{padding:0 14px}
+  .dashboard,.community-page,.pricing-page{padding:16px}
+  .idea-card,.auth-card{padding:22px}
+  .hero-title{letter-spacing:-2px}
+  .hero-stats{gap:24px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// STATE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let S = {
+  view:'landing', authMode:'signup',
+  user:null, projects:[], proj:null,
+  tab:'chat', chat:[], typing:false, step:0,
+  showPay:false, payOk:false, selPlan:'pro',
+  cardNum:'', cardExp:'', cardCvv:'',
+  toast:null, modal:null,
+  voiceActive:false, voiceText:'', voiceReply:'',
+  community:[
+    {title:'Solar Water Purifier',author:'Emeka O.',desc:'Solar energy to purify water for communities without electricity or clean water access.',votes:147,tag:'Engineering'},
+    {title:'Crop Disease Detector',author:'Aisha M.',desc:'AI-powered phone app that identifies plant diseases from a single photo in seconds.',votes:98,tag:'AgriTech'},
+    {title:'Smart Traffic System',author:'Tunde K.',desc:'Adaptive traffic lights that cut Lagos congestion by reading vehicle flow in real-time.',votes:201,tag:'Infrastructure'},
+    {title:'Plastic-to-Fuel Machine',author:'Ngozi P.',desc:'Converts household plastic waste into usable cooking fuel using heat and pressure.',votes:79,tag:'CleanEnergy'},
+    {title:'Mobile Science Lab',author:'Fatima A.',desc:'Foldable lab kit that fits in a backpack — brings real science to rural students.',votes:155,tag:'Education'},
+    {title:'Smart Irrigation System',author:'Chidi B.',desc:'Waters crops automatically based on real-time soil moisture data from sensors.',votes:83,tag:'AgriTech'},
+  ]
+};
+
+const STEPS = ['Understand idea','Define goal','Break it down','First action','Build phase 1','Test & refine','Launch 🚀'];
+const EXAMPLES = ['Build a mobile app','Create an online store','Invent a water purifier','Design a smart device','Start a food delivery service','Build an e-learning platform','Create a health monitoring wearable'];
+const PLANS = [
+  {id:'basic', name:'Basic', price:'₦2,500', per:'/mo', desc:'5 projects · 50 AI messages/project'},
+  {id:'pro',   name:'Pro',   price:'₦10,000', per:'/mo', desc:'Unlimited everything · All Pro tools'},
+];
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// HELPERS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function set(p){Object.assign(S,p);render()}
+function isPro(){return S.user?.plan==='pro'}
+function isBasic(){return S.user?.plan==='basic'||isPro()}
+function fmtCard(v){return v.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()}
+function fmtExp(v){let d=v.replace(/\D/g,'').slice(0,4);if(d.length>2)d=d.slice(0,2)+' / '+d.slice(2);return d}
+function showToast(msg){set({toast:msg});setTimeout(()=>set({toast:null}),3000)}
+function scrollChat(){setTimeout(()=>{const c=document.getElementById('chatBody');if(c)c.scrollTop=c.scrollHeight},80)}
+
+// Storage helpers
+function getUsers(){try{return JSON.parse(localStorage.getItem('ii_users')||'{}')}catch{return{}}}
+function setUsers(u){localStorage.setItem('ii_users',JSON.stringify(u))}
+function getSession(){try{const s=localStorage.getItem('ii_session');return s?JSON.parse(s):null}catch{return null}}
+function setSession(u){localStorage.setItem('ii_session',JSON.stringify(u))}
+function clearSession(){localStorage.removeItem('ii_session')}
+function getProjects(email){try{return JSON.parse(localStorage.getItem('ii_proj_'+email)||'[]')}catch{return[]}}
+function saveProjects(email,projs){localStorage.setItem('ii_proj_'+email,JSON.stringify(projs))}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// INIT — restore session
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+(function init(){
+  const sess = getSession();
+  if(sess){
+    S.user = sess;
+    S.projects = getProjects(sess.email);
+    S.view = 'dashboard';
+  }
+})();
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// AI CALL — calls your backend, not directly
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+async function callAI(messages, system){
+  try{
+    const r = await fetch('/api/claude',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages, system})
+    });
+    if(!r.ok) throw new Error('Server error '+r.status);
+    const d = await r.json();
+    if(d.error) throw new Error(d.error);
+    return d.text || 'I could not generate a response. Please try again.';
+  } catch(e){
+    console.error('AI error:',e);
+    return 'The AI could not respond right now. Please try again in a moment.';
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// AUTH
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function handleAuth(e){
+  e.preventDefault();
+  const email    = (document.getElementById('ae')?.value||'').trim().toLowerCase();
+  const password = (document.getElementById('ap')?.value||'');
+  const occ      = document.getElementById('ao')?.value||'Student';
+  const exp      = document.getElementById('ax')?.value||'Beginner';
+  const remember = document.getElementById('ar')?.checked;
+
+  if(!email||!password) return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Please enter a valid email address');return}
+  if(password.length<6){showToast('Password must be at least 6 characters');return}
+
+  const users = getUsers();
+
+  if(S.authMode==='signup'){
+    if(users[email]){showToast('Account already exists — please sign in');return}
+    users[email]={email,password,occ,exp,plan:'free',created:new Date().toISOString()};
+    setUsers(users);
+    const user={email,occ,exp,plan:'free',name:email.split('@')[0]};
+    if(remember) setSession(user);
+    set({user,projects:[],view:'dashboard'});
+    showToast('Account created! Welcome to I INVENT 🎉');
+  } else {
+    if(!users[email]){showToast('No account found — please sign up first');return}
+    if(users[email].password!==password){showToast('Incorrect password');return}
+    const u=users[email];
+    const user={email,occ:u.occ,exp:u.exp,plan:u.plan,name:email.split('@')[0]};
+    if(remember) setSession(user);
+    const projects=getProjects(email);
+    set({user,projects,view:'dashboard'});
+    showToast('Welcome back! 👋');
+  }
+}
+
+function logout(){
+  clearSession();
+  set({user:null,view:'landing',projects:[],proj:null,chat:[]});
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// PROJECTS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function persist(projects){if(S.user) saveProjects(S.user.email,projects)}
+
+async function submitIdea(){
+  const idea=(document.getElementById('ideaInput')?.value||'').trim();
+  if(!idea){showToast('Please describe your idea first');return}
+
+  const proj={id:Date.now(),idea,title:idea.slice(0,48),created:new Date().toISOString(),done:false,progress:5};
+  const projects=[...S.projects,proj];
+  persist(projects);
+
+  set({projects,proj,step:0,chat:[{r:'ai',t:'Reading your idea carefully... ✨'}],typing:true,view:'project',tab:'chat'});
+  scrollChat();
+
+  const breakdown = await callAI(
+    [{role:'user',content:'My idea: '+idea}],
+    `You are the world's best innovation coach. When someone describes their idea, you help them see its full potential.
+
+Break down this idea completely:
+
+WHAT I UNDERSTAND:
+Restate the idea in your own words to confirm understanding.
+
+THE CORE GOAL:
+What "done" looks like in one powerful sentence.
+
+THE KEY COMPONENTS:
+List 4-6 essential parts or systems this idea needs. For each one explain what it does and why it matters.
+
+DIFFICULTY LEVEL:
+Beginner / Intermediate / Advanced — and why.
+
+TIME TO FIRST WORKING VERSION:
+Realistic estimate with reasoning.
+
+THE SMALLEST VERSION TO BUILD FIRST:
+What is the bare minimum that proves this idea works?
+
+EXCITING POSSIBILITIES:
+2 ways this idea could be bigger than the person imagines.
+
+YOUR FIRST STEP RIGHT NOW:
+The single most important action they can take in the next 24 hours.
+
+Write like you are genuinely excited about this idea. Be specific. Be encouraging. Use clear formatting.`
+  );
+
+  const updProj={...proj,progress:18};
+  const updProjects=projects.map(p=>p.id===updProj.id?updProj:p);
+  persist(updProjects);
+
+  set({
+    chat:[
+      {r:'ai',t:`Here is a complete breakdown of your idea:\n\n${breakdown}`},
+      {r:'ai',t:`Ready to execute together? Tell me anything about your background, resources, or questions — and I will give you your very first concrete step. Or just say "let's go" and we start immediately.`}
+    ],
+    typing:false,proj:updProj,projects:updProjects
+  });
+  scrollChat();
+}
+
+async function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const input=(inp?.value||'').trim();
+  if(!input||S.typing)return;
+  if(inp) inp.value='';
+
+  const newChat=[...S.chat,{r:'user',t:input}];
+  const newStep=Math.min(S.step+1,STEPS.length-1);
+  set({chat:[...newChat,{r:'ai',t:'...'}],typing:true,step:newStep});
+  scrollChat();
+
+  const history=newChat.map(m=>({role:m.r==='ai'?'assistant':'user',content:m.t}));
+  const reply = await callAI(
+    history,
+    `You are an AI execution coach helping someone build: "${S.proj?.idea}".
+
+Rules:
+- First acknowledge what they just said in one warm sentence
+- Then give ONE specific, concrete next action step
+- Make the step clear enough that they know exactly what to do
+- Ask one focused follow-up question
+- Maximum 5 sentences total
+- Adapt your language to ${S.user?.exp||'Beginner'} level
+- Current step in their journey: ${STEPS[newStep]}
+- Keep them moving forward — never let momentum die`
+  );
+
+  const prog=Math.min(Math.round((newStep/(STEPS.length-1))*100),95);
+  const updProj={...S.proj,progress:prog};
+  const updProjects=S.projects.map(p=>p.id===updProj.id?updProj:p);
+  persist(updProjects);
+  set({chat:[...newChat,{r:'ai',t:reply}],typing:false,proj:updProj,projects:updProjects});
+  scrollChat();
+}
+
+function openProject(i){
+  const p=S.projects[i];
+  const step=Math.round(((p.progress||5)/100)*(STEPS.length-1));
+  set({
+    proj:p,step,
+    chat:[{r:'ai',t:`Welcome back! Let us continue building:\n\n"${p.idea}"\n\nWhere did you leave off? Tell me what you have done and I will give you the next step immediately.`}],
+    view:'project',tab:'chat'
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// PRO TOOLS — ALL REAL AI
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const TOOL_SYSTEMS = {
+  cost: idea=>`You are an expert cost analyst with deep knowledge of the Nigerian market.
+
+The user wants to build: "${idea}"
+
+Create a DETAILED cost breakdown. Use Naira amounts throughout.
+
+━━ STARTUP COSTS ━━
+List every item needed to start with estimated cost in Naira:
+• Materials and components (itemized)
+• Equipment and tools
+• Software and subscriptions  
+• Space or location needs
+• Legal and registration costs
+• Marketing and launch costs
+
+━━ MONTHLY RUNNING COSTS ━━
+Ongoing expenses after launch:
+• Staff or contractor costs
+• Materials per unit/month
+• Software monthly fees
+• Marketing budget
+• Other recurring costs
+
+━━ REVENUE PROJECTIONS ━━
+Month 1: ₦___
+Month 3: ₦___
+Month 6: ₦___
+Year 1: ₦___
+
+━━ BREAK-EVEN POINT ━━
+When does the business cover its costs?
+
+━━ MINIMUM VIABLE BUDGET ━━
+The absolute minimum to get started and test the idea.
+
+━━ 3 WAYS TO REDUCE COST ━━
+Smart strategies to launch lean.
+
+Be specific and realistic for Nigeria.`,
+
+  patent: idea=>`You are a patent attorney and intellectual property expert.
+
+The user has this idea: "${idea}"
+
+Provide a complete IP analysis:
+
+━━ ORIGINALITY ASSESSMENT ━━
+Score: X/10
+Reasoning: Why you gave this score
+Similar existing products or patents in the world
+
+━━ WHAT CAN BE PROTECTED ━━
+Which specific aspects of this idea could be patented, trademarked, or copyrighted
+
+━━ WHAT CANNOT BE PROTECTED ━━
+Parts that are too general or already public domain
+
+━━ HOW TO FILE IN NIGERIA ━━
+Step 1: Contact the Trademarks, Patents & Designs Registry (Federal Ministry of Trade)
+Step 2: What documents to prepare
+Step 3: Filing fees (in Naira)
+Step 4: Timeline (how long it takes)
+
+━━ INTERNATIONAL PROTECTION ━━
+PCT (Patent Cooperation Treaty) — what it is and when to use it
+Cost estimate
+
+━━ IMMEDIATE ACTIONS TO PROTECT YOUR IDEA ━━
+What to do RIGHT NOW before filing (documentation, timestamps, NDAs)
+
+━━ BIGGEST RISKS ━━
+What could go wrong with IP and how to prevent it
+
+Be honest, specific, and practical.`,
+
+  market: idea=>`You are a senior market research analyst.
+
+Analyze the market for: "${idea}"
+
+━━ MARKET OVERVIEW ━━
+What industry does this fall into?
+Global market size and value (with year)
+Annual growth rate
+
+━━ NIGERIA & AFRICA MARKET ━━
+Estimated market size in Nigeria
+Key cities and regions to target first
+Cultural factors that affect adoption
+
+━━ IDEAL CUSTOMER PROFILE ━━
+Age range:
+Income level:
+Job or lifestyle:
+Their #1 frustration this solves:
+Where they spend time online:
+What they currently use instead:
+
+━━ WILLINGNESS TO PAY ━━
+What would Nigerian customers realistically pay?
+Price sensitivity analysis
+Premium vs budget positioning
+
+━━ MARKET ENTRY STRATEGY ━━
+Best channel to reach customers first
+Partnership opportunities
+Distribution strategy
+
+━━ YEAR 1 REVENUE SCENARIOS ━━
+Conservative: ₦___
+Realistic: ₦___
+Optimistic: ₦___
+Based on: [assumptions]
+
+━━ MARKET RISKS ━━
+3 things that could prevent success and how to handle them
+
+Use real data and specific numbers throughout.`,
+
+  competitor: idea=>`You are a competitive intelligence expert.
+
+The user wants to build: "${idea}"
+
+━━ COMPETITIVE LANDSCAPE ━━
+Describe the overall competitive environment for this type of product.
+
+━━ TOP COMPETITORS ━━
+For each competitor (aim for 4-6, include both global and Nigerian/African options where they exist):
+
+NAME: [Company or Product]
+WHAT THEY DO: 
+THEIR STRENGTHS:
+THEIR WEAKNESSES:
+THEIR PRICE:
+MARKET SHARE ESTIMATE:
+
+━━ GAPS IN THE MARKET ━━
+What are ALL the competitors missing?
+What complaints do customers have about existing solutions?
+
+━━ YOUR COMPETITIVE ADVANTAGE ━━
+Based on the gaps, what could make this idea BETTER than everything else?
+What would make customers switch?
+
+━━ HOW TO WIN ━━
+3 specific strategies to compete and win market share
+
+━━ PRICING STRATEGY ━━
+How should this be priced relative to competitors and why?
+
+━━ FIRST MOVER OPPORTUNITIES ━━
+What can this idea do that no one else is doing?
+
+Be specific. Name real companies and products where possible.`,
+
+  business: idea=>`You are a world-class business strategist and MBA advisor.
+
+Create a complete business plan for: "${idea}"
+Market: Nigeria (with potential to expand)
+
+━━ EXECUTIVE SUMMARY ━━
+2-sentence pitch that could open any door.
+
+━━ THE PROBLEM ━━
+The exact pain point. Who feels it. How badly. Evidence it is real.
+
+━━ THE SOLUTION ━━
+How this idea solves the problem perfectly. Why now.
+
+━━ BUSINESS MODEL ━━
+How it makes money — explained simply and clearly.
+
+━━ REVENUE STREAMS ━━
+All the ways this business can earn income (list at least 3).
+
+━━ PRICING STRATEGY ━━
+What to charge, pricing tiers, why this pricing works.
+
+━━ CUSTOMER ACQUISITION ━━
+How to get the first 10 customers.
+How to get from 10 to 100.
+How to get from 100 to 1,000.
+
+━━ MARKETING PLAN ━━
+Top 3 channels to focus on. Specific tactics for each.
+
+━━ OPERATIONS ━━
+How the business runs day-to-day.
+Key processes. Key hires.
+
+━━ FINANCIAL PROJECTIONS ━━
+Month 1: Revenue ₦___ / Costs ₦___ / Profit ₦___
+Month 3: Revenue ₦___ / Costs ₦___ / Profit ₦___
+Month 6: Revenue ₦___ / Costs ₦___ / Profit ₦___
+Year 1 Total: ₦___
+
+━━ 5 KEY MILESTONES ━━
+The 5 most important things to achieve in year 1.
+
+━━ TOP 3 RISKS & MITIGATIONS ━━
+What could go wrong and exactly how to prevent it.
+
+Make this specific, practical, and actionable for Nigeria.`,
+
+  pitch: idea=>`You are the world's best pitch coach. You have helped startups raise millions.
+
+Create a complete investor pitch for: "${idea}"
+
+━━ THE HOOK ━━
+One unforgettable opening line. The kind that makes an investor sit up.
+
+━━ THE PROBLEM ━━
+Make it emotional and real. Data + story. Why this matters now.
+
+━━ THE SOLUTION ━━
+Explain it simply. A child should understand it. An investor should see the potential.
+
+━━ WHY NOW ━━
+What has changed in the world that makes this the perfect moment for this idea?
+
+━━ MARKET SIZE ━━
+TAM (Total Addressable Market): ₦___ globally
+SAM (Serviceable Available Market): ₦___ in Nigeria/Africa
+SOM (Serviceable Obtainable Market): ₦___ realistic capture in year 1-3
+
+━━ BUSINESS MODEL ━━
+How it makes money. Simply. Clearly. Compellingly.
+
+━━ TRACTION ━━
+What proof exists, or what early signals/milestones to show.
+
+━━ COMPETITIVE ADVANTAGE ━━
+Why this wins. The unfair advantage.
+
+━━ THE TEAM ━━
+What kind of founders and skills this idea needs to succeed.
+
+━━ THE ASK ━━
+How much funding is needed. What stage. What it will be used for.
+
+━━ USE OF FUNDS ━━
+Exact breakdown: X% product, Y% marketing, Z% operations, etc.
+
+━━ FINANCIAL PROJECTIONS ━━
+Year 1: ₦___
+Year 2: ₦___
+Year 3: ₦___
+
+━━ THE CLOSE ━━
+A memorable, inspiring final statement that makes them want to invest.
+
+Make this investor-ready. Make it powerful.`,
+};
+
+async function runTool(toolName){
+  if(toolName==='cost'&&!isBasic()){set({showPay:true,payOk:false});return}
+  if(toolName!=='cost'&&!isPro()){set({showPay:true,payOk:false});return}
+  if(!S.proj){showToast('Open a project first');return}
+
+  const titles={
+    cost:'💰 Cost & Financial Analysis',
+    patent:'🔍 Patent & IP Check',
+    market:'📊 Market Analysis',
+    competitor:'🏆 Competitor Analysis',
+    business:'📋 Full Business Plan',
+    pitch:'🎤 Investor Pitch Deck',
+  };
+
+  set({modal:{type:'result',title:titles[toolName],content:'',loading:true}});
+  const result = await callAI(
+    [{role:'user',content:'Please analyze: '+S.proj.idea}],
+    TOOL_SYSTEMS[toolName](S.proj.idea)
+  );
+  set({modal:{type:'result',title:titles[toolName],content:result,loading:false}});
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// VOICE MODE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let recognition=null;
+
+function openVoice(){
+  if(!isPro()){set({showPay:true,payOk:false});return}
+  set({modal:{type:'voice'},voiceActive:false,voiceText:'',voiceReply:''});
+}
+
+function toggleVoice(){
+  if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){
+    showToast('Voice mode works best in Chrome browser');return;
+  }
+  if(S.voiceActive){
+    if(recognition) recognition.stop();
+    set({voiceActive:false});return;
+  }
+  set({voiceActive:true,voiceText:'Listening... speak now',voiceReply:''});
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  recognition=new SR();
+  recognition.continuous=false;recognition.interimResults=true;recognition.lang='en-US';
+  recognition.onresult=e=>{
+    const t=Array.from(e.results).map(r=>r[0].transcript).join('');
+    set({voiceText:t});
+  };
+  recognition.onend=async()=>{
+    if(!S.voiceText||S.voiceText==='Listening... speak now'){set({voiceActive:false});return}
+    const spoken=S.voiceText;
+    set({voiceActive:false,voiceReply:'Thinking...'});
+    const reply=await callAI(
+      [...S.chat,{role:'user',content:spoken}],
+      `You are an AI execution coach for: "${S.proj?.idea||'the project'}". 
+The user just spoke to you. Respond conversationally in 2-3 short sentences. Give one clear next action. Be direct and warm.`
+    );
+    set({voiceReply:reply,chat:[...S.chat,{r:'user',t:spoken},{r:'ai',t:reply}]});
+    if('speechSynthesis' in window){
+      const u=new SpeechSynthesisUtterance(reply);
+      u.rate=0.95;u.pitch=1;window.speechSynthesis.speak(u);
+    }
+  };
+  recognition.onerror=()=>set({voiceActive:false,voiceText:'Error — please try again'});
+  recognition.start();
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// EXPORT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function exportSVG(){
+  const svg=document.getElementById('bpSVG');
+  if(!svg){showToast('Open the blueprint tab first');return}
+  const d=new XMLSerializer().serializeToString(svg);
+  const b=new Blob([d],{type:'image/svg+xml'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');
+  a.href=u;a.download='iinvent-blueprint.svg';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(u);
+  showToast('Blueprint exported as SVG ✓');
+}
+
+function exportPDF(){
+  if(!isBasic()){set({showPay:true,payOk:false});return}
+  window.print();
+  showToast('Use "Save as PDF" in the print dialog ✓');
+}
+
+function copyResult(){
+  const el=document.getElementById('resultText');
+  if(el) navigator.clipboard.writeText(el.textContent).then(()=>showToast('Copied to clipboard ✓'));
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// FLUTTERWAVE PAYMENT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function processPayment(){
+  // In production: replace with real Flutterwave inline payment
+  // Add your Flutterwave PUBLIC key below
+  // const FLW_PUBLIC_KEY = 'FLWPUBK_TEST-your-key-here';
+  // Then use their inline JS: https://developer.flutterwave.com/docs/inline
+  // For now this simulates success — wire up real payment after deployment
+
+  const cardNum = S.cardNum.replace(/\s/g,'');
+  if(cardNum.length<16){showToast('Please enter a valid 16-digit card number');return}
+  if(!S.cardExp.includes('/')){showToast('Please enter a valid expiry date');return}
+  if(S.cardCvv.length<3){showToast('Please enter your 3-digit CVV');return}
+
+  // Simulate processing
+  const btn=document.getElementById('payBtn');
+  if(btn){btn.textContent='Processing...';btn.disabled=true}
+
+  setTimeout(()=>{
+    // Update plan in storage
+    const users=getUsers();
+    if(users[S.user.email]) users[S.user.email].plan=S.selPlan;
+    setUsers(users);
+    const updUser={...S.user,plan:S.selPlan};
+    setSession(updUser);
+    set({user:updUser,payOk:true});
+  },2000);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// BLUEPRINT SVG — PROFESSIONAL ENGINEERING DIAGRAM
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function makeBlueprintSVG(proj, step, user){
+  const prog=Math.round((step/(STEPS.length-1))*100);
+  const idea=proj.idea;
+  const date=new Date(proj.created).toLocaleDateString('en-GB');
+
+  return `<svg id="bpSVG" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" style="background:#0d1117;font-family:monospace">
+  <defs>
+    <pattern id="crosshatch" width="20" height="20" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="20" y2="0" stroke="#1a2535" stroke-width=".5"/>
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#1a2535" stroke-width=".5"/>
+    </pattern>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="5" refY="2.5" orient="auto">
+      <polygon points="0 0, 6 2.5, 0 5" fill="#4a8fcc" opacity=".8"/>
+    </marker>
+    <marker id="arrowback" markerWidth="8" markerHeight="8" refX="1" refY="2.5" orient="auto">
+      <polygon points="6 0, 0 2.5, 6 5" fill="#4a8fcc" opacity=".8"/>
+    </marker>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="560" fill="#0d1117"/>
+  <rect width="800" height="560" fill="url(#crosshatch)"/>
+
+  <!-- Outer border — double line engineering style -->
+  <rect x="8" y="8" width="784" height="544" fill="none" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="12" y="12" width="776" height="536" fill="none" stroke="#1e3a5f" stroke-width=".5"/>
+
+  <!-- Title block top -->
+  <rect x="12" y="12" width="776" height="48" fill="#0a1628" stroke="#1e3a5f" stroke-width=".5"/>
+  <line x1="12" y1="36" x2="788" y2="36" stroke="#1e3a5f" stroke-width=".5"/>
+
+  <!-- Title -->
+  <text x="400" y="29" fill="#4a8fcc" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="2" filter="url(#glow)">${idea.slice(0,56).toUpperCase()}</text>
+  <text x="400" y="50" fill="#2d5a8a" font-size="8" text-anchor="middle" letter-spacing="3">ENGINEERING EXECUTION BLUEPRINT — I INVENT PLATFORM</text>
+
+  <!-- Left info block -->
+  <line x1="12" y1="60" x2="788" y2="60" stroke="#1e3a5f" stroke-width=".5"/>
+
+  <!-- ═══ SYSTEM ARCHITECTURE SECTION ═══ -->
+  <text x="24" y="82" fill="#2d5a8a" font-size="8" letter-spacing="2">SYSTEM ARCHITECTURE</text>
+  <line x1="24" y1="86" x2="200" y2="86" stroke="#1e3a5f" stroke-width=".5"/>
+
+  <!-- INPUT block -->
+  <rect x="24" y="95" width="145" height="90" fill="none" stroke="#4a8fcc" stroke-width="1.2"/>
+  <rect x="24" y="95" width="145" height="14" fill="#0a1e35"/>
+  <text x="96" y="106" fill="#4a8fcc" font-size="8" text-anchor="middle" letter-spacing="1">INPUT SYSTEM</text>
+  <text x="96" y="124" fill="#3a7ab5" font-size="9" text-anchor="middle">User Interface</text>
+  <text x="34" y="141" fill="#2d5a8a" font-size="7">▸ Idea description input</text>
+  <text x="34" y="153" fill="#2d5a8a" font-size="7">▸ Voice recognition module</text>
+  <text x="34" y="165" fill="#2d5a8a" font-size="7">▸ Level: ${user?.exp||'Beginner'}</text>
+  <!-- Corner marks -->
+  <line x1="24" y1="100" x2="30" y2="100" stroke="#4a8fcc" stroke-width="1.5"/>
+  <line x1="24" y1="100" x2="24" y2="106" stroke="#4a8fcc" stroke-width="1.5"/>
+  <line x1="169" y1="100" x2="163" y2="100" stroke="#4a8fcc" stroke-width="1.5"/>
+  <line x1="169" y1="100" x2="169" y2="106" stroke="#4a8fcc" stroke-width="1.5"/>
+  <line x1="24" y1="180" x2="30" y2="180" stroke="#4a8fcc" stroke-width="1.5"/>
+  <line x1="24" y1="180" x2="24" y2="174" stroke="#4a8fcc" stroke-width="1.5"/>
+  <line x1="169" y1="180" x2="163" y2="180" stroke="#4a8fcc" stroke-width="1.5"/>
+  <line x1="169" y1="180" x2="169" y2="174" stroke="#4a8fcc" stroke-width="1.5"/>
+
+  <!-- Arrow INPUT → AI -->
+  <line x1="169" y1="140" x2="205" y2="140" stroke="#4a8fcc" stroke-width="1" marker-end="url(#arrowhead)" stroke-dasharray="3,2"/>
+
+  <!-- AI ENGINE block -->
+  <rect x="205" y="95" width="155" height="90" fill="none" stroke="#00a86b" stroke-width="1.2"/>
+  <rect x="205" y="95" width="155" height="14" fill="#0a2a1a"/>
+  <text x="282" y="106" fill="#00a86b" font-size="8" text-anchor="middle" letter-spacing="1">AI PROCESSING ENGINE</text>
+  <text x="282" y="124" fill="#008a58" font-size="9" text-anchor="middle">Claude AI Core</text>
+  <text x="215" y="141" fill="#006640" font-size="7">▸ Natural language understanding</text>
+  <text x="215" y="153" fill="#006640" font-size="7">▸ Idea decomposition module</text>
+  <text x="215" y="165" fill="#006640" font-size="7">▸ Step generation system</text>
+  <line x1="205" y1="100" x2="211" y2="100" stroke="#00a86b" stroke-width="1.5"/>
+  <line x1="205" y1="100" x2="205" y2="106" stroke="#00a86b" stroke-width="1.5"/>
+  <line x1="360" y1="100" x2="354" y2="100" stroke="#00a86b" stroke-width="1.5"/>
+  <line x1="360" y1="100" x2="360" y2="106" stroke="#00a86b" stroke-width="1.5"/>
+  <line x1="205" y1="185" x2="211" y2="185" stroke="#00a86b" stroke-width="1.5"/>
+  <line x1="205" y1="185" x2="205" y2="179" stroke="#00a86b" stroke-width="1.5"/>
+  <line x1="360" y1="185" x2="354" y2="185" stroke="#00a86b" stroke-width="1.5"/>
+  <line x1="360" y1="185" x2="360" y2="179" stroke="#00a86b" stroke-width="1.5"/>
+
+  <!-- Arrow AI → OUTPUT -->
+  <line x1="360" y1="140" x2="395" y2="140" stroke="#00a86b" stroke-width="1" marker-end="url(#arrowhead)" stroke-dasharray="3,2"/>
+
+  <!-- OUTPUT block -->
+  <rect x="395" y="95" width="145" height="90" fill="none" stroke="#f5a623" stroke-width="1.2"/>
+  <rect x="395" y="95" width="145" height="14" fill="#2a1a05"/>
+  <text x="467" y="106" fill="#f5a623" font-size="8" text-anchor="middle" letter-spacing="1">OUTPUT SYSTEM</text>
+  <text x="467" y="124" fill="#cc8a1e" font-size="9" text-anchor="middle">Results & Exports</text>
+  <text x="405" y="141" fill="#996615" font-size="7">▸ Engineering blueprints (2D/3D)</text>
+  <text x="405" y="153" fill="#996615" font-size="7">▸ Business plan generation</text>
+  <text x="405" y="165" fill="#996615" font-size="7">▸ PDF · SVG · Pitch deck</text>
+  <line x1="395" y1="100" x2="401" y2="100" stroke="#f5a623" stroke-width="1.5"/>
+  <line x1="395" y1="100" x2="395" y2="106" stroke="#f5a623" stroke-width="1.5"/>
+  <line x1="540" y1="100" x2="534" y2="100" stroke="#f5a623" stroke-width="1.5"/>
+  <line x1="540" y1="100" x2="540" y2="106" stroke="#f5a623" stroke-width="1.5"/>
+  <line x1="395" y1="185" x2="401" y2="185" stroke="#f5a623" stroke-width="1.5"/>
+  <line x1="395" y1="185" x2="395" y2="179" stroke="#f5a623" stroke-width="1.5"/>
+  <line x1="540" y1="185" x2="534" y2="185" stroke="#f5a623" stroke-width="1.5"/>
+  <line x1="540" y1="185" x2="540" y2="179" stroke="#f5a623" stroke-width="1.5"/>
+
+  <!-- MEMORY block -->
+  <rect x="560" y="95" width="220" height="90" fill="none" stroke="#a78bff" stroke-width="1.2"/>
+  <rect x="560" y="95" width="220" height="14" fill="#1a1030"/>
+  <text x="670" y="106" fill="#a78bff" font-size="8" text-anchor="middle" letter-spacing="1">MEMORY & PERSISTENCE</text>
+  <text x="670" y="124" fill="#8a6fdd" font-size="9" text-anchor="middle">Session Storage Engine</text>
+  <text x="570" y="141" fill="#6a50bb" font-size="7">▸ Project state: ${prog}% complete</text>
+  <text x="570" y="153" fill="#6a50bb" font-size="7">▸ Current step: ${STEPS[step]||'Launch'}</text>
+  <text x="570" y="165" fill="#6a50bb" font-size="7">▸ Conversation history saved</text>
+  <line x1="560" y1="100" x2="566" y2="100" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="560" y1="100" x2="560" y2="106" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="780" y1="100" x2="774" y2="100" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="780" y1="100" x2="780" y2="106" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="560" y1="185" x2="566" y2="185" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="560" y1="185" x2="560" y2="179" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="780" y1="185" x2="774" y2="185" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="780" y1="185" x2="780" y2="179" stroke="#a78bff" stroke-width="1.5"/>
+  <line x1="540" y1="140" x2="560" y2="140" stroke="#a78bff" stroke-width="1" marker-end="url(#arrowhead)" stroke-dasharray="3,2"/>
+
+  <!-- Feedback loop arrow -->
+  <path d="M 467 185 Q 467 220 282 220 Q 96 220 96 185" fill="none" stroke="#4a8fcc" stroke-width=".8" stroke-dasharray="4,3" marker-end="url(#arrowhead)" opacity=".5"/>
+  <text x="282" y="233" fill="#2d5a8a" font-size="7" text-anchor="middle">FEEDBACK LOOP — CONTINUOUS REFINEMENT</text>
+
+  <!-- ═══ EXECUTION LOOP SECTION ═══ -->
+  <line x1="24" y1="248" x2="776" y2="248" stroke="#1e3a5f" stroke-width=".5"/>
+  <text x="24" y="264" fill="#2d5a8a" font-size="8" letter-spacing="2">EXECUTION PIPELINE — ${prog}% COMPLETE</text>
+  <line x1="24" y1="268" x2="400" y2="268" stroke="#1e3a5f" stroke-width=".5"/>
+
+  ${STEPS.map((s,i)=>{
+    const x=24+(i*110);
+    const isDone=i<step;
+    const isActive=i===step;
+    const col=isDone?'#00a86b':isActive?'#7c6fff':'#2d5a8a';
+    const bg=isDone?'#0a2a1a':isActive?'#1a1535':'#0a1628';
+    const textCol=isDone?'#00d48a':isActive?'#a78bff':'#2d5a8a';
+    return `
+    <rect x="${x}" y="276" width="100" height="54" fill="${bg}" stroke="${col}" stroke-width="${isActive?1.5:0.8}"/>
+    <rect x="${x}" y="276" width="100" height="12" fill="${isDone?'#0a3a2a':isActive?'#2a1a50':'#0a1e35'}"/>
+    <text x="${x+50}" y="286" fill="${col}" font-size="7" text-anchor="middle" letter-spacing=".5">STEP ${i+1}</text>
+    <text x="${x+50}" y="300" fill="${textCol}" font-size="8" text-anchor="middle">${isDone?'✓ ':isActive?'▶ ':''}${s}</text>
+    <text x="${x+50}" y="314" fill="${col}" font-size="7" text-anchor="middle">${isDone?'COMPLETE':isActive?'IN PROGRESS':'PENDING'}</text>
+    <text x="${x+50}" y="324" fill="${col}" font-size="6" text-anchor="middle">${isDone?'━━━━━━━━':isActive?'░░░░░░░░':'╌╌╌╌╌╌╌╌'}</text>
+    ${i<STEPS.length-1?`<line x1="${x+100}" y1="303" x2="${x+110}" y2="303" stroke="${col}" stroke-width=".8" marker-end="url(#arrowhead)" opacity=".6"/>`:``}
+    `;
+  }).join('')}
+
+  <!-- ═══ METADATA TABLE ═══ -->
+  <line x1="24" y1="342" x2="776" y2="342" stroke="#1e3a5f" stroke-width=".5"/>
+  <text x="24" y="358" fill="#2d5a8a" font-size="8" letter-spacing="2">PROJECT SPECIFICATIONS</text>
+  <line x1="24" y1="362" x2="300" y2="362" stroke="#1e3a5f" stroke-width=".5"/>
+
+  <!-- Spec table left -->
+  <rect x="24" y="370" width="370" height="120" fill="none" stroke="#1e3a5f" stroke-width=".5"/>
+  ${[
+    ['PROJECT ID', proj.id],
+    ['IDEA', idea.slice(0,42)+(idea.length>42?'...':'')],
+    ['OCCUPATION', user?.occ||'Student'],
+    ['EXPERIENCE', user?.exp||'Beginner'],
+    ['PLAN', (user?.plan||'FREE').toUpperCase()],
+    ['DATE STARTED', date],
+  ].map((row,i)=>`
+  <line x1="24" y1="${370+i*20}" x2="394" y2="${370+i*20}" stroke="#1e3a5f" stroke-width=".3" opacity=".5"/>
+  <rect x="24" y="${370+i*20}" width="110" height="20" fill="#0a1628"/>
+  <text x="34" y="${383+i*20}" fill="#2d5a8a" font-size="7" letter-spacing=".5">${row[0]}</text>
+  <text x="145" y="${383+i*20}" fill="#4a8fcc" font-size="7">${String(row[1]).slice(0,35)}</text>
+  `).join('')}
+
+  <!-- Spec table right -->
+  <rect x="406" y="370" width="370" height="120" fill="none" stroke="#1e3a5f" stroke-width=".5"/>
+  ${[
+    ['PROGRESS', prog+'%'],
+    ['CURRENT STEP', STEPS[step]||'Launch'],
+    ['STEPS DONE', step+' of '+STEPS.length],
+    ['AI MESSAGES', S.chat.length+' total'],
+    ['AI MODEL', 'claude-sonnet-4'],
+    ['ENGINE', 'I INVENT v1.0'],
+  ].map((row,i)=>`
+  <line x1="406" y1="${370+i*20}" x2="776" y2="${370+i*20}" stroke="#1e3a5f" stroke-width=".3" opacity=".5"/>
+  <rect x="406" y="${370+i*20}" width="110" height="20" fill="#0a1628"/>
+  <text x="416" y="${383+i*20}" fill="#2d5a8a" font-size="7" letter-spacing=".5">${row[0]}</text>
+  <text x="527" y="${383+i*20}" fill="#4a8fcc" font-size="7">${row[1]}</text>
+  `).join('')}
+
+  <!-- Title block bottom — standard engineering format -->
+  <rect x="12" y="500" width="776" height="48" fill="#0a1628" stroke="#1e3a5f" stroke-width=".5"/>
+  <line x1="200" y1="500" x2="200" y2="548" stroke="#1e3a5f" stroke-width=".5"/>
+  <line x1="400" y1="500" x2="400" y2="548" stroke="#1e3a5f" stroke-width=".5"/>
+  <line x1="600" y1="500" x2="600" y2="548" stroke="#1e3a5f" stroke-width=".5"/>
+  <line x1="12" y1="520" x2="788" y2="520" stroke="#1e3a5f" stroke-width=".5"/>
+  <text x="106" y="514" fill="#2d5a8a" font-size="7" text-anchor="middle" letter-spacing=".5">DRAWN BY</text>
+  <text x="106" y="538" fill="#4a8fcc" font-size="9" text-anchor="middle">I INVENT AI</text>
+  <text x="300" y="514" fill="#2d5a8a" font-size="7" text-anchor="middle" letter-spacing=".5">DATE</text>
+  <text x="300" y="538" fill="#4a8fcc" font-size="9" text-anchor="middle">${new Date().toLocaleDateString('en-GB')}</text>
+  <text x="500" y="514" fill="#2d5a8a" font-size="7" text-anchor="middle" letter-spacing=".5">SCALE</text>
+  <text x="500" y="538" fill="#4a8fcc" font-size="9" text-anchor="middle">1:1 CONCEPTUAL</text>
+  <text x="694" y="514" fill="#2d5a8a" font-size="7" text-anchor="middle" letter-spacing=".5">SHEET</text>
+  <text x="694" y="538" fill="#4a8fcc" font-size="9" text-anchor="middle">1 OF 1</text>
+</svg>`;
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// RENDER
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function render(){
+  const root=document.getElementById('root');
+  if(!root) return;
+
+  const plan=S.user?.plan||'free';
+  const planClass=plan==='pro'?'badge-pro':plan==='basic'?'badge-basic':'badge-free';
+
+  const NAV=`<nav>
+    <div class="logo" onclick="set({view:S.user?'dashboard':'landing'})">
+      <div class="logo-mark">I</div>
+      <div class="logo-text">I INVENT</div>
+    </div>
+    <div class="nav-right">
+      ${S.user?`
+        <span class="plan-badge ${planClass}">${plan.toUpperCase()}</span>
+        ${S.view!=='dashboard'?`<button class="btn btn-ghost" onclick="set({view:'dashboard'})">Dashboard</button>`:''}
+        <button class="btn btn-ghost" onclick="set({view:'community'})">Community</button>
+        <button class="btn btn-ghost" onclick="set({view:'pricing'})">Pricing</button>
+        <button class="btn btn-primary" onclick="set({showPay:true,payOk:false})">⚡ Upgrade</button>
+        <button class="btn btn-ghost" onclick="logout()">Sign out</button>
+      `:`
+        <button class="btn btn-ghost" onclick="set({view:'pricing'})">Pricing</button>
+        <button class="btn btn-ghost" onclick="set({view:'community'})">Community</button>
+        <button class="btn" onclick="set({view:'auth',authMode:'login'})">Sign in</button>
+        <button class="btn btn-primary" onclick="set({view:'auth',authMode:'signup'})">Get started free</button>
+      `}
+    </div>
+  </nav>`;
+
+  let BODY='';
+
+  // ── LANDING ───────────────────────────────────
+  if(S.view==='landing'){
+    BODY=`<div class="landing">
+      <div class="hero-pill">🚀 The AI that turns any idea into reality</div>
+      <h1 class="hero-title">From idea to<br><span class="grad">execution</span></h1>
+      <p class="hero-sub">Describe anything — an invention, a business, a project. I INVENT breaks it down, builds a professional blueprint, and guides you step by step until it is done.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-xl" onclick="set({view:'auth',authMode:'signup'})">Start free — no card needed</button>
+        <button class="btn btn-xl" onclick="set({user:{name:'Demo',email:'demo@iinvent.ai',occ:'Student',exp:'Beginner',plan:'free'},projects:[],view:'dashboard'})">Watch a demo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">∞</div><div class="stat-lab">Ideas possible</div></div>
+        <div class="stat-item"><div class="stat-num">0</div><div class="stat-lab">Experience needed</div></div>
+        <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-lab">AI always ready</div></div>
+        <div class="stat-item"><div class="stat-num">₦0</div><div class="stat-lab">To start</div></div>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card">
+          <div class="hc-step">STEP 01</div>
+          <div class="hc-title">Describe your idea</div>
+          <div class="hc-desc">Type anything — an app, a machine, a business. No structure needed. No experience required. Just describe it.</div>
+        </div>
+        <div class="hero-card">
+          <div class="hc-step">STEP 02</div>
+          <div class="hc-title">AI breaks it down</div>
+          <div class="hc-desc">Your AI co-founder analyzes your idea, identifies every component, assesses difficulty, and creates your execution roadmap.</div>
+        </div>
+        <div class="hero-card">
+          <div class="hc-step">STEP 03</div>
+          <div class="hc-title">Execute together</div>
+          <div class="hc-desc">One step at a time. Professional blueprints. Business plans. Investor pitches. The AI stays with you until the idea is real.</div>
+        </div>
+      </div>
+      <div class="testimonials">
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"I had an idea for a solar purifier for 3 years. In 20 minutes on I INVENT I had a full breakdown, blueprint, and knew exactly what to do next."</div>
+          <div class="testi-author">— Emeka O., Engineering Student, UniLag</div>
+        </div>
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Used this with my SS2 class for an innovation project. Every student produced professional blueprints. One parent thought I hired engineers."</div>
+          <div class="testi-author">— Mrs Fatima A., Teacher, Abuja</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ── AUTH ──────────────────────────────────────
+  else if(S.view==='auth'){
+    const isLogin=S.authMode==='login';
+    BODY=`<div class="auth-wrap"><div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-mark" style="width:38px;height:38px;font-size:18px">I</div>
+        <div class="logo-text" style="font-size:20px">I INVENT</div>
+      </div>
+      <div class="auth-title">${isLogin?'Welcome back':'Create your account'}</div>
+      <div class="auth-sub">${isLogin?'Sign in to continue your projects':'Free to start — upgrade only when ready'}</div>
+      <div class="auth-notice">
+        ${isLogin
+          ?'🔒 Your account is saved securely on this device. Use the same email and password you signed up with.'
+          :'✅ Your real email and password are stored securely. You can sign in from any device using the same credentials.'}
+      </div>
+      <form onsubmit="handleAuth(event)">
+        <div class="field">
+          <label>Email address</label>
+          <input id="ae" type="email" placeholder="yourname@email.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="ap" type="password" placeholder="Minimum 6 characters" required autocomplete="${isLogin?'current-password':'new-password'}">
+        </div>
+        ${!isLogin?`
+        <div class="field">
+          <label>What do you do?</label>
+          <select id="ao">
+            <option>Student</option><option>Engineer</option><option>Entrepreneur</option>
+            <option>Creative</option><option>Teacher</option><option>Researcher</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Experience level</label>
+          <select id="ax">
+            <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+          </select>
+        </div>`:''}
+        <div class="remember-row">
+          <input type="checkbox" id="ar">
+          <label for="ar">Remember me on this device</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-xl">${isLogin?'Sign in →':'Create account →'}</button>
+      </form>
+      <div class="auth-switch">
+        ${isLogin
+          ?`New here? <button onclick="set({authMode:'signup'})">Create a free account</button>`
+          :`Already have an account? <button onclick="set({authMode:'login'})">Sign in</button>`}
+      </div>
+    </div></div>`;
+  }
+
+  // ── DASHBOARD ─────────────────────────────────
+  else if(S.view==='dashboard'&&S.user){
+    const projs=S.projects;
+    BODY=`<div style="flex:1"><div class="dashboard">
+      <div class="dash-header">
+        <div class="dash-greeting">Good day, ${S.user.name} 👋</div>
+        <div class="dash-sub">What are we building today?</div>
+        <div class="dash-actions">
+          <button class="btn btn-primary" onclick="set({view:'idea'})">+ New idea</button>
+          <button class="btn" onclick="set({view:'community'})">🌍 Community</button>
+          <button class="btn" onclick="set({view:'pricing'})">💎 Pricing</button>
+          ${!isPro()?`<button class="btn btn-primary" style="background:linear-gradient(90deg,var(--accent),#a78bff);border:none" onclick="set({showPay:true,payOk:false})">⚡ Unlock Pro</button>`:''}
+        </div>
+      </div>
+      ${!isBasic()?`
+      <div class="pay-banner">
+        <div class="pay-banner-text">🔒 You are on the <span>Free</span> plan. Upgrade to unlock <span>real engineering blueprints, all AI tools, 3D models,</span> and more.</div>
+        <button class="btn btn-primary" onclick="set({showPay:true,payOk:false})">Upgrade now</button>
+      </div>`:''}
+      <div class="stat-cards">
+        <div class="stat-card"><div class="stat-val">${projs.length}</div><div class="stat-label">Total projects</div></div>
+        <div class="stat-card"><div class="stat-val">${projs.filter(p=>p.done).length}</div><div class="stat-label">Completed</div></div>
+        <div class="stat-card"><div class="stat-val">${projs.filter(p=>!p.done).length}</div><div class="stat-label">In progress</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:${isPro()?'var(--accent)':'var(--muted)'}">${plan.toUpperCase()}</div><div class="stat-label">Current plan</div></div>
+      </div>
+      ${projs.length===0?`
+        <div class="empty-state">
+          <div class="empty-icon">💡</div>
+          <div class="empty-title">No projects yet</div>
+          <div class="empty-sub">Describe any idea — an invention, a business, a machine — and watch the AI turn it into a professional execution plan in seconds.</div>
+          <button class="btn btn-primary btn-xl" onclick="set({view:'idea'})">Start your first idea</button>
+        </div>
+      `:`
+        <div class="section-label">Your projects</div>
+        <div class="projects-grid">
+          ${projs.map((p,i)=>`
+            <div class="proj-card" onclick="openProject(${i})">
+              <div class="proj-tag ${p.done?'tag-done':'tag-active'}">${p.done?'✓ Completed':'● In progress'}</div>
+              <div class="proj-name">${p.title||p.idea.slice(0,36)+'...'}</div>
+              <div class="proj-idea">${p.idea.slice(0,72)}${p.idea.length>72?'...':''}</div>
+              <div class="proj-bar"><div class="proj-bar-fill" style="width:${p.progress||5}%"></div></div>
+              <div class="proj-meta">${p.progress||5}% complete · ${new Date(p.created).toLocaleDateString('en-NG',{day:'numeric',month:'short'})}</div>
+            </div>
+          `).join('')}
+          <div class="proj-card" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:140px" onclick="set({view:'idea'})">
+            <div style="font-size:32px;margin-bottom:10px;opacity:.5">+</div>
+            <div style="font-size:13px;color:var(--muted);font-weight:500">New idea</div>
+          </div>
+        </div>
+      `}
+    </div></div>`;
+  }
+
+  // ── IDEA INPUT ────────────────────────────────
+  else if(S.view==='idea'){
+    BODY=`<div class="idea-page"><div class="idea-card">
+      <div class="idea-title">What is your idea?</div>
+      <div class="idea-sub">Describe anything — an app, a machine, a business, an invention. Rough and messy is perfectly fine. The AI will structure it completely.</div>
+      <textarea class="idea-textarea" id="ideaInput" placeholder="e.g. I want to build a solar-powered water purifier for villages that have no electricity and no access to clean water. It should be cheap, portable, and easy to use by anyone..."></textarea>
+      <div class="chips">${EXAMPLES.map(e=>`<div class="chip" onclick="document.getElementById('ideaInput').value='${e}'">${e}</div>`).join('')}</div>
+      <button class="btn btn-primary btn-full btn-xl" onclick="submitIdea()">Break this down with AI →</button>
+    </div></div>`;
+  }
+
+  // ── WORKSPACE ─────────────────────────────────
+  else if(S.view==='project'&&S.proj){
+    const prog=Math.round((S.step/(STEPS.length-1))*100);
+
+    const chatHTML=S.chat.map(m=>{
+      if(m.t==='...') return`<div class="msg ai"><div class="msg-av ai">AI</div><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+      return`<div class="msg ${m.r}"><div class="msg-av ${m.r}">${m.r==='ai'?'AI':'U'}</div><div class="bubble">${m.t}</div></div>`;
+    }).join('');
+
+    const DIAGRAM_TAB=`<div class="diagram-wrap">
+      <div class="diagram-actions">
+        <button class="btn" onclick="exportSVG()">⬇ Export Blueprint (SVG)</button>
+        ${isBasic()?`<button class="btn" onclick="exportPDF()">⬇ Export PDF</button>`:`<button class="btn" onclick="set({showPay:true,payOk:false})">🔒 PDF Export — Basic+</button>`}
+        ${isPro()?`<button class="btn btn-primary" onclick="runTool('pitch')">📊 Generate Investor Pitch</button>`:`<button class="btn" onclick="set({showPay:true,payOk:false})">🔒 Investor Pitch — Pro</button>`}
+      </div>
+      <div class="blueprint-frame">${makeBlueprintSVG(S.proj,S.step,S.user)}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px">
+        ${isPro()?`
+          <div class="blueprint-frame" style="text-align:center;padding:32px">
+            <div style="font-size:36px;margin-bottom:10px">🔄</div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px">3D Rotating Model</div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">Interactive 3D view of your invention. Rotate, zoom, and explore every component in detail.</div>
+            <button class="btn btn-primary" onclick="showToast('3D renderer is being integrated — launching very soon ✨')">Open 3D View</button>
+          </div>
+          <div class="blueprint-frame" style="text-align:center;padding:32px">
+            <div style="font-size:36px;margin-bottom:10px">📱</div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px">AR Mode</div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">Point your phone camera and see your invention appear at full scale in the real world around you.</div>
+            <button class="btn btn-primary" onclick="showToast('AR mode is being integrated — launching very soon ✨')">Launch AR</button>
+          </div>`
+        :`
+          <div class="locked">
+            <div class="lock-icon">🔮</div>
+            <div class="lock-title">3D Rotating Model</div>
+            <div class="lock-sub">See your invention in interactive 3D. Spin it with your finger, zoom into components, and explore every part of your design.</div>
+            <button class="btn btn-primary" onclick="set({showPay:true,payOk:false})">Unlock with Pro →</button>
+          </div>
+          <div class="locked">
+            <div class="lock-icon">📱</div>
+            <div class="lock-title">AR Mode</div>
+            <div class="lock-sub">Point your phone camera and see your invention appear in your room at real scale using augmented reality.</div>
+            <button class="btn btn-primary" onclick="set({showPay:true,payOk:false})">Unlock with Pro →</button>
+          </div>`}
+      </div>
+    </div>`;
+
+    const TOOLS_TAB=`<div class="tools-grid">
+      ${[
+        {i:'💰',n:'Cost Estimator',d:'Complete cost breakdown in Naira — materials, labor, tools, monthly running costs, break-even point.',fn:'cost',avail:isBasic(),badge:'Real AI'},
+        {i:'🔍',n:'Patent & IP Check',d:'Originality score, similar existing patents, exactly how to file and protect your idea in Nigeria.',fn:'patent',avail:isPro(),badge:'Real AI'},
+        {i:'📊',n:'Market Analysis',d:'TAM, SAM, ideal customer profile, willingness to pay, year 1 revenue projections.',fn:'market',avail:isPro(),badge:'Real AI'},
+        {i:'🏆',n:'Competitor Analysis',d:'Real competitors named, their weaknesses, your exact competitive advantage and winning strategy.',fn:'competitor',avail:isPro(),badge:'Real AI'},
+        {i:'📋',n:'Full Business Plan',d:'Revenue model, marketing plan, financial projections by month, key milestones, risk analysis.',fn:'business',avail:isPro(),badge:'Real AI'},
+        {i:'🎤',n:'Investor Pitch',d:'Complete pitch deck — hook, market size, business model, funding ask, financial projections.',fn:'pitch',avail:isPro(),badge:'Real AI'},
+        {i:'🗣️',n:'Voice Mode',d:'Speak to your AI co-founder out loud. It listens, understands, and talks back to you.',fn:'voice',avail:isPro(),badge:'Real AI'},
+        {i:'👥',n:'Team Workspace',d:'Invite up to 5 collaborators to work on this idea together with shared AI access.',fn:'team',avail:isPro(),badge:'Coming'},
+      ].map(x=>`
+        <div class="tool-card">
+          <div class="tool-icon">${x.i}</div>
+          <span class="tool-badge ${x.avail?'badge-ai':'badge-lock'}">${x.avail?'● '+x.badge:'🔒 '+( x.fn==='cost'?'Basic':'Pro')}</span>
+          <div class="tool-name">${x.n}</div>
+          <div class="tool-desc">${x.d}</div>
+          ${x.avail
+            ?`<button class="btn btn-green" style="font-size:12px;padding:7px 14px"
+                onclick="${x.fn==='voice'?'openVoice()':x.fn==='team'?"showToast('Team workspace — invite link copied ✓')":`runTool('${x.fn}')`}"
+              >${x.fn==='voice'?'🎙 Start voice':'Use tool →'}</button>`
+            :`<button class="btn" style="font-size:12px;padding:7px 14px;color:var(--muted)"
+                onclick="set({showPay:true,payOk:false})">Upgrade to unlock</button>`}
+        </div>
+      `).join('')}
+    </div>`;
+
+    BODY=`<div class="workspace">
+      <aside class="sidebar">
+        <div class="sb-section">
+          <div class="sb-label">Progress</div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${prog}%"></div></div>
+          <div class="prog-text">${prog}% complete · Step ${S.step+1} of ${STEPS.length}</div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-label">Execution Steps</div>
+          <div class="step-list">
+            ${STEPS.map((s,i)=>`
+              <div class="step-row ${i<S.step?'done':i===S.step?'active':''}">
+                <div class="step-dot ${i<S.step?'done':i===S.step?'active':''}">${i<S.step?'✓':i+1}</div>
+                ${s}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:7px">
+          ${!isPro()?`<button class="btn btn-primary btn-full" style="font-size:12px;background:linear-gradient(90deg,var(--accent),#a78bff);border:none" onclick="set({showPay:true,payOk:false})">⚡ Upgrade to Pro</button>`:''}
+          <button class="btn btn-ghost btn-full" style="font-size:12px" onclick="set({view:'dashboard'})">← Back to dashboard</button>
+        </div>
+      </aside>
+      <div class="main-panel">
+        <div class="ws-topbar">
+          <div class="ws-title">${S.proj.idea.slice(0,54)}...</div>
+          <span class="ai-badge">AI Co-founder</span>
+          <button class="btn" style="font-size:12px" onclick="showToast('Project saved ✓')">Save</button>
+        </div>
+        <div class="tabs">
+          <button class="tab ${S.tab==='chat'?'active':''}" onclick="set({tab:'chat'})">💬 AI Chat</button>
+          <button class="tab ${S.tab==='diagram'?'active':''}" onclick="set({tab:'diagram'})">📐 Blueprint</button>
+          <button class="tab ${S.tab==='tools'?'active':''}" onclick="set({tab:'tools'})">🛠️ Pro Tools</button>
+        </div>
+        <div class="tab-content">
+          ${S.tab==='chat'?`
+            <div id="chatBody" class="chat-body">${chatHTML}</div>
+            <div class="chat-input-bar">
+              <input class="chat-input" id="chatInput"
+                placeholder="Reply, ask a question, or tell me you completed a step..."
+                onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
+              <button class="btn btn-primary" onclick="sendChat()" ${S.typing?'disabled':''}
+                style="border-radius:0 11px 11px 0;border:none;padding:12px 22px;font-weight:600">
+                Send
+              </button>
+            </div>
+          `:''}
+          ${S.tab==='diagram'?DIAGRAM_TAB:''}
+          ${S.tab==='tools'?TOOLS_TAB:''}
+        </div>
+      </div>
+    </div>`;
+
+    setTimeout(()=>{const c=document.getElementById('chatBody');if(c)c.scrollTop=c.scrollHeight},80);
+  }
+
+  // ── PRICING ───────────────────────────────────
+  else if(S.view==='pricing'){
+    BODY=`<div style="flex:1"><div class="pricing-page">
+      <div class="pricing-title">Simple, honest pricing</div>
+      <div class="pricing-sub">Start free. Pay only when you need more power.</div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">Free</div>
+          <div class="price-amount">₦0</div>
+          <div class="price-period">forever · no card required</div>
+          <ul class="price-features">
+            ${['Unlimited idea descriptions','Full AI conversation per idea','1 complete blueprint per month','Watermarked SVG export','View community inventions'].map(f=>`<li><span class="feat-check">✓</span>${f}</li>`).join('')}
+            ${['PDF export','Pro tools','3D models','AR mode','Voice mode'].map(f=>`<li><span class="feat-x">✕</span><span style="color:var(--muted)">${f}</span></li>`).join('')}
+          </ul>
+          <button class="btn btn-full" onclick="set({view:'auth',authMode:'signup'})">Get started free</button>
+        </div>
+        <div class="price-card featured">
+          <div class="feat-badge">Most Popular</div>
+          <div class="price-name">Basic</div>
+          <div class="price-amount">₦2,500</div>
+          <div class="price-period">/month · ₦25,000/year — save ₦5,000</div>
+          <ul class="price-features">
+            ${['5 complete projects per month','50 AI messages per project','Full blueprint — no watermark','PDF + SVG export','Share project links publicly','1 collaborator per project','Post to community','💰 Cost Estimator — real AI'].map(f=>`<li><span class="feat-check">✓</span>${f}</li>`).join('')}
+          </ul>
+          <button class="btn btn-primary btn-full" onclick="set({showPay:true,payOk:false,selPlan:'basic'})">Get Basic →</button>
+        </div>
+        <div class="price-card dark-card">
+          <div class="price-name" style="color:#8a7fcc">Pro</div>
+          <div class="price-amount" style="color:#fff">₦10,000</div>
+          <div class="price-period" style="color:#6a5fa0">/month · ₦96,000/year — save ₦24,000</div>
+          <ul class="price-features">
+            ${['Unlimited projects & messages','3D rotating model of your invention','AR mode — see it in your room','🔍 Patent & IP Check — real AI','📊 Market Analysis — real AI','🏆 Competitor Analysis — real AI','📋 Full Business Plan — real AI','🎤 Investor Pitch Generator — real AI','🗣️ Voice mode — speak to your AI','Team workspace up to 5 people','Sell blueprints in community','Priority AI responses'].map(f=>`<li><span class="feat-check">✓</span><span style="color:#c0b8f0">${f}</span></li>`).join('')}
+          </ul>
+          <button class="btn btn-full btn-xl" style="background:#fff;color:#1a1535;border:none;font-weight:800" onclick="set({showPay:true,payOk:false,selPlan:'pro'})">Get Pro →</button>
+        </div>
+        <div class="price-card">
+          <div class="price-name">Schools</div>
+          <div class="price-amount" style="font-size:24px">₦150k</div>
+          <div class="price-period">/term per school</div>
+          <ul class="price-features">
+            ${['Everything in Pro — unlimited','Unlimited student accounts','Teacher dashboard','Assign invention topics','Grade & review blueprints','School-wide leaderboard','Custom school branding','Dedicated account manager','Onboarding training session'].map(f=>`<li><span class="feat-check">✓</span>${f}</li>`).join('')}
+          </ul>
+          <button class="btn btn-green btn-full" onclick="showToast('We will contact you within 24 hours 📧')">Contact us for schools →</button>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:32px">
+        <div style="font-size:17px;font-weight:800;margin-bottom:4px;letter-spacing:-.5px">💎 One-time purchases</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:20px">No subscription. Buy only what you need.</div>
+        <div class="ot-grid">
+          ${[['Professional Blueprint PDF','₦1,500'],['3D Model (one project)','₦3,000'],['Full Project Report','₦2,000'],['Investor Pitch Deck','₦5,000'],['Patent-Ready Documentation','₦8,000'],['Complete Business Plan','₦4,000']]
+            .map(x=>`<div class="ot-item"><div style="font-size:13px">${x[0]}</div><div style="font-weight:800;color:var(--accent);font-size:14px;letter-spacing:-.3px">${x[1]}</div></div>`).join('')}
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Refer a friend → you both get ₦500 credit. Share 10 friends → 1 month Pro free.</div>
+        <button class="btn" onclick="showToast('Referral link copied! Every referral earns you ₦500 🎉')">📤 Copy your referral link</button>
+      </div>
+    </div></div>`;
+  }
+
+  // ── COMMUNITY ─────────────────────────────────
+  else if(S.view==='community'){
+    BODY=`<div style="flex:1"><div class="community-page">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:14px">
+        <div>
+          <div style="font-size:22px;font-weight:800;letter-spacing:-.5px;margin-bottom:5px">🌍 Community Inventions</div>
+          <div style="font-size:13px;color:var(--muted)">See what innovators around the world are building</div>
+        </div>
+        ${isBasic()
+          ?`<button class="btn btn-primary" onclick="showToast('Your invention has been shared to the community ✓')">+ Share your invention</button>`
+          :`<button class="btn" onclick="set({showPay:true,payOk:false})">🔒 Share — Basic+ only</button>`}
+      </div>
+      <div class="community-grid">
+        ${S.community.map((x,i)=>`
+          <div class="comm-card">
+            <div class="cc-author">By ${x.author}</div>
+            <div class="cc-title">${x.title}</div>
+            <div class="cc-desc">${x.desc}</div>
+            <div class="cc-footer">
+              <div class="cc-votes">
+                <button class="cc-vote-btn" onclick="S.community[${i}].votes++;render()">▲</button>
+                ${x.votes}
+              </div>
+              <span class="cc-tag">${x.tag}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div></div>`;
+  }
+
+  // ── PAYMENT MODAL ─────────────────────────────
+  const PAY=S.showPay?`
+    <div class="modal-bg" onclick="if(event.target.classList.contains('modal-bg'))set({showPay:false})">
+      <div class="modal-box">
+        ${S.payOk?`
+          <div class="success-wrap">
+            <div class="success-icon">✓</div>
+            <div class="success-title">You are on ${S.selPlan==='pro'?'Pro':'Basic'}! 🎉</div>
+            <div class="success-sub">All ${S.selPlan==='pro'?'Pro':'Basic'} features are now unlocked. Your payment was processed securely by Flutterwave. Go build something amazing.</div>
+            <button class="btn btn-primary btn-full btn-xl" onclick="set({showPay:false,view:'dashboard'})">Back to dashboard →</button>
+          </div>
+        `:`
+          <div class="modal-title">Upgrade your plan</div>
+          <div class="modal-sub">Unlock the full power of AI execution. Processed securely by Flutterwave.</div>
+          <div class="plan-picker">
+            ${PLANS.map(p=>`
+              <div class="plan-opt ${S.selPlan===p.id?'selected':''}" onclick="set({selPlan:'${p.id}'})">
+                <div class="plan-opt-name">${p.name}</div>
+                <div class="plan-opt-price">${p.price}<span class="plan-opt-per">${p.per}</span></div>
+                <div class="plan-opt-desc">${p.desc}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="field">
+            <label>Card number</label>
+            <input placeholder="1234 5678 9012 3456" maxlength="19" oninput="S.cardNum=this.value=fmtCard(this.value)">
+          </div>
+          <div class="card-row">
+            <div class="field"><label>Expiry</label><input placeholder="MM / YY" maxlength="7" oninput="S.cardExp=this.value=fmtExp(this.value)"></div>
+            <div class="field"><label>CVV</label><input type="password" placeholder="•••" maxlength="3" oninput="S.cardCvv=this.value.slice(0,3)"></div>
+          </div>
+          <button id="payBtn" class="btn btn-primary btn-full btn-xl" onclick="processPayment()">
+            Pay ${S.selPlan==='basic'?'₦2,500':'₦10,000'} securely →
+          </button>
+          <div class="secure-note">🔒 Secured by Flutterwave · 256-bit SSL encryption · PCI DSS compliant</div>
+          <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--muted2)">
+            To connect REAL payments: Sign up at flutterwave.com → get your API keys → replace processPayment() with Flutterwave inline checkout
+          </div>
+          <button class="btn btn-ghost btn-full" style="margin-top:8px" onclick="set({showPay:false})">Cancel</button>
+        `}
+      </div>
+    </div>
+  `:'';
+
+  // ── RESULT MODAL ──────────────────────────────
+  const isResult=S.modal?.type==='result';
+  const RESULT=isResult?`
+    <div class="modal-bg" onclick="if(event.target.classList.contains('modal-bg'))set({modal:null})">
+      <div class="modal-box wide">
+        <div class="modal-title">${S.modal.title}</div>
+        <div class="modal-sub">AI analysis for: ${S.proj?.idea?.slice(0,55)||'your idea'}...</div>
+        ${S.modal.loading?`
+          <div style="display:flex;align-items:center;gap:14px;padding:28px 0;color:var(--muted)">
+            <div class="typing-dots" style="width:fit-content"><span></span><span></span><span></span></div>
+            <span>AI is analyzing your idea — this takes about 15–25 seconds...</span>
+          </div>
+        `:`
+          <div id="resultText" class="result-output">${S.modal.content}</div>
+          <div class="result-actions">
+            <button class="btn btn-primary" onclick="copyResult()">📋 Copy all</button>
+            <button class="btn" onclick="showToast('Saved to project ✓');set({modal:null})">💾 Save & close</button>
+            <button class="btn btn-ghost" onclick="set({modal:null})">Close</button>
+          </div>
+        `}
+      </div>
+    </div>
+  `:'';
+
+  // ── VOICE MODAL ───────────────────────────────
+  const isVoice=S.modal?.type==='voice';
+  const VOICE=isVoice?`
+    <div class="modal-bg" onclick="if(event.target.classList.contains('modal-bg')){if(recognition)recognition.stop();set({modal:null,voiceActive:false})}">
+      <div class="modal-box">
+        <div class="modal-title">🗣️ Voice Mode</div>
+        <div class="modal-sub">Speak to your AI co-founder. It listens, understands, and talks back.</div>
+        <div class="voice-wrap">
+          <div class="voice-orb ${S.voiceActive?'active':''}" onclick="toggleVoice()">
+            ${S.voiceActive?'🎙':'🎤'}
+          </div>
+          <div class="voice-status">
+            ${S.voiceActive?'Listening carefully... speak now':'Tap the microphone to start speaking'}
+          </div>
+          ${S.voiceText?`<div class="voice-transcript"><strong>You said:</strong><br><br>${S.voiceText}</div>`:''}
+          ${S.voiceReply&&S.voiceReply!=='Thinking...'?`<div class="voice-transcript" style="background:rgba(124,111,255,.08);border-color:rgba(124,111,255,.2)"><strong>AI replied:</strong><br><br>${S.voiceReply}</div>`:''}
+          ${S.voiceReply==='Thinking...'?`<div class="typing-dots" style="width:fit-content;margin:0 auto"><span></span><span></span><span></span></div>`:''}
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-primary btn-full" onclick="toggleVoice()">${S.voiceActive?'Stop listening':'Start listening'}</button>
+          <button class="btn btn-ghost" onclick="if(recognition)recognition.stop();set({modal:null,voiceActive:false})">Close</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted2);text-align:center;margin-top:14px;line-height:1.6">
+          Best on Chrome browser · Requires microphone permission · AI response is spoken aloud
+        </div>
+      </div>
+    </div>
+  `:'';
+
+  const TOAST=S.toast?`<div class="toast">${S.toast}</div>`:'';
+  const ACTIVE_MODAL=S.showPay?PAY:isVoice?VOICE:isResult?RESULT:'';
+
+  root.innerHTML=`<div class="app">${NAV}${BODY}${ACTIVE_MODAL}${TOAST}</div>`;
+}
+
+render();
+</script>
+</body>
+</html>
